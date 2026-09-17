@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ryc-sas.com/sitemap.xml

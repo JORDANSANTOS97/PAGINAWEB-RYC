@@ -1,0 +1,285 @@
+<app-page-hero
+  eyebrow="Diagnóstico de red"
+  title="Test de Velocidad"
+  lead="Mide la velocidad real de tu conexión: descarga, carga, latencia, jitter y estabilidad. Un diagnóstico completo, directo desde tu navegador, para saber si tu servicio rinde como debería."
+/>
+
+<section class="section velocidad">
+  <div class="container">
+    <div class="velocidad__panel">
+      <div class="velocidad__top">
+        <p class="velocidad__clock" aria-live="polite">
+          <app-icon name="clock" [size]="16" />
+          <span>Fecha y hora:</span>
+          <time>{{ now() }}</time>
+        </p>
+        <p class="velocidad__engine">Medición directa desde tu navegador</p>
+      </div>
+
+      @if (done()) {
+        <div class="velocidad__results">
+          <div class="results__grid">
+            <div class="result-item">
+              <span class="result-item__label">Máximo Descarga</span>
+              <p class="result-item__value">{{ maxDownload() }} Mbps</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Promedio Descarga</span>
+              <p class="result-item__value">{{ avgDownload() }} Mbps</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Máximo Carga</span>
+              <p class="result-item__value">{{ maxUpload() }} Mbps</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Promedio Carga</span>
+              <p class="result-item__value">{{ avgUpload() }} Mbps</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Latencia</span>
+              <p class="result-item__value">{{ latencyDisplay() }} ms</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Jitter</span>
+              <p class="result-item__value">{{ jitterDisplay() }} ms</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Pérdida de paquetes</span>
+              <p class="result-item__value">{{ packetLossDisplay() }}%</p>
+            </div>
+            <div class="result-item">
+              <span class="result-item__label">Latencia bajo carga</span>
+              <p class="result-item__value">{{ loadLatencyDisplay() }} ms</p>
+            </div>
+          </div>
+
+          @if (flowPoints().length > 0) {
+            <div class="flow-chart" role="img" aria-label="Gráfica de flujo y estabilidad de red">
+              <div class="flow-chart__container">
+                <svg class="flow-chart__svg" viewBox="0 0 400 120" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="gradient-download" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#334eac" />
+                      <stop offset="100%" stop-color="#081f5c" />
+                    </linearGradient>
+                    <linearGradient id="gradient-upload" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#7096d1" />
+                      <stop offset="100%" stop-color="#334eac" />
+                    </linearGradient>
+                    <filter id="glow">
+                      <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+                      <feMerge>
+                        <feMergeNode in="coloredBlur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <path
+                    class="flow-chart__line flow-chart__line--download"
+                    [attr.d]="downloadPath()"
+                    [attr.stroke-width]="flowData().length > 1 ? 2.5 : 0"
+                    filter="url(#glow)"
+                  />
+                  <path
+                    class="flow-chart__line flow-chart__line--upload"
+                    [attr.d]="uploadPath()"
+                    [attr.stroke-width]="flowData().length > 1 ? 2 : 0"
+                    filter="url(#glow)"
+                  />
+                  @for (point of flowPoints(); track $index) {
+                    <circle
+                      class="flow-chart__point"
+                      [attr.cx]="point.x"
+                      [attr.cy]="point.y"
+                      [attr.r]="2"
+                      [attr.fill]="point.type === 'download' ? '#334eac' : '#7096d1'"
+                    />
+                  }
+                  <rect
+                    class="flow-chart__bg"
+                    x="0"
+                    y="0"
+                    width="400"
+                    height="120"
+                    fill="rgba(8, 31, 92, 0.02)"
+                  />
+                </svg>
+                <div class="flow-chart__legend">
+                  <span class="flow-chart__legend-item">
+                    <span class="flow-chart__color flow-chart__color--download"></span>
+                    Descarga
+                  </span>
+                  <span class="flow-chart__legend-item">
+                    <span class="flow-chart__color flow-chart__color--upload"></span>
+                    Carga
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stability-indicator" role="status" aria-label="Indicador de estabilidad">
+              <span class="stability-label">Estabilidad:</span>
+              <span class="stability-value" [class.good]="stabilityClass() === 'good'" [class.moderate]="stabilityClass() === 'moderate'" [class.bad]="stabilityClass() === 'bad'">{{ stabilityText() }}</span>
+              <div class="stability-bar">
+                <div class="stability-bar__fill" [style.width.%]="stabilityPercent()"></div>
+              </div>
+            </div>
+
+            <div class="network-diagnostic">
+              @if (networkIssues().length > 0) {
+                <div class="issues-list">
+                  @for (issue of networkIssues(); track $index) {
+                    <div class="issue-item">
+                      <app-icon name="shield" [size]="14" />
+                      <span>{{ issue }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <div class="velocidad__progress" *ngIf="running()">
+        <div
+          class="velocidad__track"
+          role="progressbar"
+          aria-label="Progreso del test de velocidad"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-valuenow]="progressPercent()"
+        >
+          <span class="velocidad__bar" [style.width.%]="progressPercent()"></span>
+        </div>
+        <p
+          class="velocidad__status"
+          [class.velocidad__status--error]="phase() === 'error'"
+          role="status"
+          aria-live="polite"
+        >
+          {{ statusText() }}
+        </p>
+      </div>
+
+      <div class="velocidad__actions">
+        @if (running()) {
+          <button type="button" class="btn btn--outline" (click)="cancel()">Cancelar test</button>
+        } @else {
+          <button type="button" class="btn btn--primary" (click)="start()">
+            <app-icon name="gauge" [size]="18" />
+            {{ phase() === 'done' ? 'Repetir test' : 'Iniciar test' }}
+          </button>
+        }
+      </div>
+
+      <p class="velocidad__hint">
+        El test descarga y sube datos de prueba contra la red global de Cloudflare. Durante la
+        prueba se consumen datos de tu plan, aproximadamente entre 10 y 150 MB según la velocidad
+        de tu conexión. <strong>Esta medición es precisa y no inventa valores.</strong>
+      </p>
+    </div>
+
+    <div class="velocidad__grid">
+      <section class="info-card" aria-labelledby="lectura-title">
+        <h2 id="lectura-title">Cómo leer tu resultado</h2>
+        <dl class="readings">
+          @for (reading of readings(); track reading.name) {
+            <div class="reading">
+              <dt>
+                {{ reading.name }}
+                <span class="reading__unit">{{ reading.unit }}</span>
+              </dt>
+              <dd>{{ reading.text }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="info-card" aria-labelledby="diagnosis-title">
+        <h2 id="diagnosis-title">Diagnóstico de red</h2>
+        <ul class="diagnosis-list">
+          <li>
+            <strong>Posibles dificultades con archivos adjuntos grandes:</strong>
+            <span [class.highlight-bad]="downloadDisplay() !== '—' && +downloadDisplay() < 10">
+              Mayoría de redes puede tardar o fallar al descargar archivos grandes si la velocidad es baja o la latencia alta.
+            </span>
+          </li>
+          <li>
+            <strong>Navegación aceptable con ralentizaciones:</strong>
+            <span [class.highlight-bad]="latencyDisplay() !== '—' && +latencyDisplay() > 100 || jitterDisplay() !== '—' && +jitterDisplay() > 30">
+              Puede haber demoras en cargar páginas o retrasos en interacciones.
+            </span>
+          </li>
+          <li>
+            <strong>Streaming de música posible con interrupciones:</strong>
+            <span [class.highlight-bad]="packetLossDisplay() !== '0.0' && +packetLossDisplay() > 0.5 || jitterDisplay() !== '—' && +jitterDisplay() > 25">
+              Calidad variable, pueden ocurrir interrupciones o buffering.
+            </span>
+          </li>
+          <li>
+            <strong>Vídeos entrecortados o calidad muy baja:</strong>
+            <span [class.highlight-bad]="downloadDisplay() !== '—' && +downloadDisplay() < 5 || latencyDisplay() !== '—' && +latencyDisplay() > 150">
+              La resolución automática puede ser reducida y el video puede mostrar cuadros rotos.
+            </span>
+          </li>
+          <li>
+            <strong>Interrupciones frecuentes de audio/vídeo:</strong>
+            <span [class.highlight-bad]="jitterDisplay() !== '—' && +jitterDisplay() > 40 || packetLossDisplay() !== '0.0' && +packetLossDisplay() > 1">
+              Problemas de sincronización y paquetes perdidos afectan la calidad.
+            </span>
+          </li>
+          <li>
+            <strong>Transferencias muy lentas o fallos frecuentes:</strong>
+            <span [class.highlight-bad]="uploadDisplay() !== '—' && +uploadDisplay() < 1 || packetLossDisplay() !== '0.0' && +packetLossDisplay() > 0.5">
+              Subidas de archivos grandes pueden fallar o tardar mucho tiempo.
+            </span>
+          </li>
+          <li>
+            <strong>Latencia significativa:</strong>
+            <span [class.highlight-bad]="latencyDisplay() !== '—' && +latencyDisplay() > 100">
+              Respuestas lentas en aplicaciones, juegos en línea degradados.
+            </span>
+          </li>
+          <li>
+            <strong>Experiencia de juego degradada:</strong>
+            <span [class.highlight-bad]="latencyDisplay() !== '—' && +latencyDisplay() > 50 || jitterDisplay() !== '—' && +jitterDisplay() > 20">
+              Latencia y variance afectan el rendimiento en juegos en línea.
+            </span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="velocidad__cta" *ngIf="done()">
+      <div>
+        <h2>¿Los resultados no coinciden con tu plan?</h2>
+        <p>
+          Si tu velocidad está muy por debajo de lo contratado, repórtalo: revisamos tu conexión y
+          te acompañamos en la solución.
+        </p>
+      </div>
+      <div class="velocidad__cta-actions">
+        <a
+          class="btn btn--primary"
+          [href]="reportUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" [size]="18" />
+          Reportar una falla
+        </a>
+        <a class="btn btn--secondary" routerLink="/pqrs">
+          Radicar PQRSF
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+      </div>
+    </div>
+
+    <p class="velocidad__disclaimer">
+      Los resultados son orientativos y pueden variar según el dispositivo, la red Wi-Fi, el
+      navegador y la congestión del momento. Esta medición no reemplaza el trámite oficial de una
+      PQRSF ante <strong>R&amp;C</strong>.
+    </p>
+  </div>
+</section>

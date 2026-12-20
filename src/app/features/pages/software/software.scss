@@ -1,0 +1,179 @@
+:host {
+  display: block;
+}
+
+.section-title {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  line-height: 1.14;
+  letter-spacing: 0.03em;
+}
+
+.section-lead {
+  max-width: 60ch;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.enlineate__cards {
+  display: grid;
+  gap: 2rem;
+}
+
+.card {
+  padding: 1.85rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  color: var(--text-primary);
+}
+
+.card p {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: 1.2rem;
+}
+
+.enlineate__features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+}
+
+.plan-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-white);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.plan-card__title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  color: var(--text-primary);
+}
+
+.plan-card__price {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--color-brand-primary);
+  margin: 0;
+}
+
+.plan-card__features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.plan-card__feature {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.step {
+  padding: 1.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+.step__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #fff;
+  background: var(--color-brand-primary);
+  margin-bottom: 0.7rem;
+}
+
+.step h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--text-primary);
+}
+
+.step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.process-steps {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.plan-card__features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.section--navy {
+  background: var(--color-brand-navy);
+  color: #fff;
+  text-align: center;
+}
+
+.section--navy .section-title {
+  color: #fff;
+  margin-bottom: 1.8rem;
+}
+
+.section--navy .section-title--light {
+  color: #fff;
+}
+
+.btn--lg {
+  min-height: 52px;
+  padding: 1rem 1.8rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+@media (min-width: 1024px) {
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .process-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

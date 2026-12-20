@@ -1,0 +1,129 @@
+<app-page-hero
+  eyebrow="Desarrollo de software"
+  title="Ponte en línea con Enlineate"
+  lead="Hacemos software a medida para tu negocio: webs, plataformas, automatizaciones e infraestructura. Analizamos tu problema, lo transformamos en una solución robusta y escalable, y la mantenemos para que crezca contigo."
+/>
+
+<section class="section section--offwhite">
+  <div class="container">
+    <h2 class="section-title">Empieza con un diagnóstico de 20 minutos</h2>
+    <p class="section-lead">
+      Cada proyecto arranca desde un plan. El alcance y el precio final se definen en un diagnóstico de 20 minutos con el
+      arquitecto de software, para no cobrar funciones que no necesitas.
+    </p>
+    <a
+      class="btn btn--primary btn--lg"
+      [href]="cotizarUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <app-icon name="external" [size]="18" />
+      Agendar diagnóstico de 20 min
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Acerca de Enlineate</h2>
+    <div class="enlineate__cards">
+      <div class="card">
+        <h3>Ecosistema de Servicios Avanzados</h3>
+        <p>
+          Enlineate es una plataforma empresarial full-stack diseñada para la entrega integral de servicios tecnológicos. Construida con arquitectura de microservicios escalable, proporciona soluciones modernas para gestionar y vender servicios tecnológicos avanzados.
+        </p>
+        <ul class="enlineate__features">
+          <li>Arquitectura escalable</li>
+          <li>Diseño centrado en servicios</li>
+          <li>Stack tecnológico moderno</li>
+          <li>Seguridad de nivel empresarial</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Nuestro Camino</h3>
+        <p>Transformamos ideas en soluciones digitales robustas. Cada proyecto es un paso hacia la innovación empresarial.</p>
+      </div>
+
+      <div class="card">
+        <h3>Nuestro Compromiso</h3>
+        <p>Calidad empresarial en cada línea de código. Seguridad, rendimiento y escalabilidad como pilares de cada entrega.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--offwhite">
+  <div class="container">
+    <h2 class="section-title">Planes y precios</h2>
+    <p class="section-lead">Todos los precios son «a partir de», en COP, con pago único por cuotas. El monto final se ajusta al alcance validado en el diagnóstico.</p>
+
+    <div class="plans-grid">
+      @for (plan of plans; track plan.name) {
+        <div class="plan-card">
+          <h3 class="plan-card__title">{{ plan.name }}</h3>
+          <p class="plan-card__price">{{ plan.price }}</p>
+          <ul class="plan-card__features">
+            @for (feature of plan.features; track $index) {
+              <li class="plan-card__feature">
+                <app-icon name="check" [size]="16" />
+                <span>{{ feature }}</span>
+              </li>
+            }
+          </ul>
+          <a
+            class="btn btn--outline btn--sm"
+            [href]="cotizarUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Agendar diagnóstico
+          </a>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Nuestro proceso</h2>
+    <div class="process-steps">
+      <div class="step">
+        <span class="step__number">1.</span>
+        <h4>Solicitud</h4>
+        <p>Enviás el formulario con el nombre de tu empresa y lo que necesitas. Te contactamos en las próximas 24 a 48 horas.</p>
+      </div>
+      <div class="step">
+        <span class="step__number">2.</span>
+        <h4>Diagnóstico</h4>
+        <p>Una sesión de 20 minutos con el arquitecto de software. Revisamos el problema, cómo se trabaja hoy, qué herramientas se usan y qué se puede resolver con software.</p>
+      </div>
+      <div class="step">
+        <span class="step__number">3.</span>
+        <h4>Propuesta</h4>
+        <p>Recibes el alcance, el plan que corresponde y el monto final, ajustado a lo validado en el diagnóstico.</p>
+      </div>
+      <div class="step">
+        <span class="step__number">4.</span>
+        <h4>Inicio</h4>
+        <p>El proyecto empieza con el alcance firmado y el pago inicial confirmado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--navy">
+  <div class="container">
+    <h2 class="section-title section-title--light">¿Listo para transformar tu negocio?</h2>
+    <a
+      class="btn btn--secondary btn--lg"
+      [href]="cotizarUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <app-icon name="external" [size]="18" />
+      Cotizar software a la medida
+    </a>
+  </div>
+</section>

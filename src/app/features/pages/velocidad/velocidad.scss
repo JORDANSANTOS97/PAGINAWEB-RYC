@@ -1,0 +1,444 @@
+:host {
+  display: block;
+}
+
+.velocidad {
+  position: relative;
+  padding-block: var(--section-y);
+  background: var(--color-surface-white);
+  color: var(--text-primary);
+}
+
+.velocidad__panel {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.velocidad__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.velocidad__clock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.velocidad__engine {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.velocidad__gauges,
+.results__grid {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 1024px) {
+  .velocidad__gauges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 1024px) {
+  .gauge {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .gauge__icon {
+    margin-right: 1rem;
+    color: var(--color-brand-primary);
+  }
+}
+
+.gauge__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gauge__label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.gauge__value {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.gauge__unit {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.velocidad__progress {
+  margin: 2rem 0;
+}
+
+.velocidad__track {
+  width: 100%;
+  height: 8px;
+  background: rgba(51, 78, 172, 0.1);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  transition: outline-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:focus {
+    outline: 2px solid var(--color-brand-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.velocidad__bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-navy));
+  border-radius: var(--radius-sm);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.velocidad__status {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  text-align: center;
+  min-height: 1.4rem;
+}
+
+.velocidad__status--error {
+  color: #e53e3e;
+}
+
+.velocidad__actions {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin: 1.8rem 0;
+}
+
+.velocidad__hint {
+  margin-top: 1.5rem;
+  padding: 1.2rem;
+  background: var(--color-surface-tint);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.velocidad__cta {
+  margin-top: 2.5rem;
+  padding: 1.8rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-tint);
+  text-align: center;
+}
+
+.velocidad__cta h2 {
+  margin-top: 0;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+}
+
+.velocidad__cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.velocidad__disclaimer {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Resultados cuando el test está completado */
+.velocidad__results {
+  margin-top: 2rem;
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+@media (min-width: 1024px) {
+  .result-item {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 240px;
+  }
+}
+
+.result-item__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.result-item__value {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 600;
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+
+.highlight-bad {
+  color: #e53e3e;
+  font-weight: 600;
+}
+
+/* Gráfica de flujo */
+.flow-chart {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--color-surface-offwhite);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.flow-chart__container {
+  position: relative;
+  height: 120px;
+}
+
+.flow-chart__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flow-chart__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.flow-chart__line--download {
+  stroke: url(#gradient-download);
+  opacity: 0.9;
+}
+
+.flow-chart__line--upload {
+  stroke: url(#gradient-upload);
+  opacity: 0.8;
+}
+
+.flow-chart__point {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flow-chart__bg {
+  opacity: 0.3;
+}
+
+.flow-chart__legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.flow-chart__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.flow-chart__color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.flow-chart__color--download {
+  background: var(--color-brand-primary);
+}
+
+.flow-chart__color--upload {
+  background: var(--color-brand-secondary);
+}
+
+/* Indicador de estabilidad */
+.stability-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1rem;
+  margin: 1.2rem 0;
+  background: var(--color-surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.stability-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stability-value {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.stability-value.good {
+  color: #38a169;
+}
+
+.stability-value.moderate {
+  color: #d69e2e;
+}
+
+.stability-value.bad {
+  color: #e53e3e;
+}
+
+.stability-bar {
+  width: 100%;
+  height: 6px;
+  background: rgba(51, 78, 172, 0.2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.stability-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stability-bar__fill[style*="--stability"],
+.stability-bar__fill {
+  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-navy));
+}
+
+@media (min-width: 360px) {
+  .stability-bar__fill {
+    background: linear-gradient(
+      90deg,
+      #38a169 0%,
+      #48bb78 30%,
+      #68d391 60%,
+      #9ae6b4 100%
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .stability-bar__fill {
+    background: linear-gradient(
+      90deg,
+      #38a169 0%,
+      #48bb78 30%,
+      #68d391 60%,
+      #9ae6b4 100%
+    );
+  }
+}
+
+.stability-bar__fill {
+  background: var(--color-brand-primary);
+}
+
+@media (min-width: 1024px) {
+  .stability-bar__fill {
+    background: linear-gradient(90deg, #38a169, #48bb78, #68d391, #9ae6b4);
+  }
+}
+
+/* Diagnóstico de red */
+.network-diagnostic {
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.issues-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.issue-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 0.6rem 0.8rem;
+  background: var(--color-surface-offwhite);
+  border-radius: var(--radius-md);
+}
+
+.diagnosis-list {
+  margin: 0 0 1rem 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.diagnosis-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.diagnosis-list li.highlight-bad {
+  color: #e53e3e;
+}

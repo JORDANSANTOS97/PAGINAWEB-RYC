@@ -1,0 +1,78 @@
+<section id="contacto" class="contacto">
+  <div class="container">
+    <div class="contacto__panel">
+      <div class="contacto__copy">
+        <span class="badge badge--glass">Hablemos</span>
+        <h2>¿Listo para conectar tu hogar o empresa?</h2>
+        <p>
+          Escríbenos por WhatsApp y te confirmamos cobertura en tu zona, te recomendamos el plan
+          ideal y te enviamos una cotización sin compromiso.
+        </p>
+
+        <ul class="contacto__list">
+          <li>
+            <app-icon name="map-pin" [size]="20" />
+            <div>
+              <strong>Dirección</strong>
+              <span>{{ site.address.street }}, {{ site.address.city }}, {{ site.address.region }}</span>
+            </div>
+          </li>
+          <li>
+            <app-icon name="headset" [size]="20" />
+            <div>
+              <strong>Soporte técnico</strong>
+              <span>Atención 24/7 para clientes con servicio activo.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="contacto__actions">
+          <a
+            class="btn btn--primary"
+            [href]="whatsappCta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="whatsapp" [size]="18" />
+            Escríbenos por WhatsApp
+          </a>
+          <a class="btn btn--secondary" routerLink="/pqrs">Radicar PQRSF</a>
+        </div>
+      </div>
+
+      <div class="contacto__card">
+        <p class="contacto__card-title">Canales de atención</p>
+        <ul class="channels">
+          @for (channel of channels; track channel.label) {
+            <li>
+              <a
+                class="channel"
+                [href]="channel.href"
+                [attr.target]="channel.external ? '_blank' : null"
+                [attr.rel]="channel.external ? 'noopener noreferrer' : null"
+              >
+                <span class="channel__icon" aria-hidden="true">
+                  <app-icon [name]="channel.icon" [size]="20" />
+                </span>
+                <span class="channel__body">
+                  <span class="channel__label">{{ channel.label }}</span>
+                  <span class="channel__value">{{ channel.value }}</span>
+                </span>
+                <app-icon name="arrow-right" [size]="18" />
+              </a>
+            </li>
+          }
+        </ul>
+
+        <a
+          class="btn btn--outline contacto__saldo"
+          [href]="site.saldoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar Saldo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

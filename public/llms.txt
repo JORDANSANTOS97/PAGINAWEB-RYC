@@ -1,0 +1,47 @@
+# RYC SAS (R&C Redes y Comunicaciones)
+
+> Operador de telecomunicaciones con sede en Cúcuta, Norte de Santander, Colombia. Ofrece internet por fibra óptica para hogares y empresas, infraestructura de redes, desarrollo de software a la medida y servicios profesionales de tecnología.
+
+## Identidad
+
+- Nombre legal: RYC SAS.
+- Nombres alternos: R&C SAS, Redes y Comunicaciones, R&C Redes y Comunicaciones.
+- Sitio oficial: https://ryc-sas.com/ (sin www).
+- Sede: Cl. 11 #3-64, Centro Comercial Venecia, Local 120, Cúcuta, Norte de Santander, Colombia.
+- Cobertura: Cúcuta y municipios y veredas de Norte de Santander.
+- Teléfono y WhatsApp: +57 318 098 3544.
+- Correo: redesycomunicacionesryc@gmail.com.
+- Redes: Facebook (https://www.facebook.com/profile.php?id=61573601500947) y TikTok (https://www.tiktok.com/@redes.y.comunicac2).
+- Horario de soporte: 24/7.
+
+## Páginas principales
+
+- [Inicio](https://ryc-sas.com/): presentación, planes, servicios, proceso de instalación y contacto.
+- [Servicios profesionales](https://ryc-sas.com/servicios): tendido de fibra óptica, mantenimiento de redes, planos y permisos de postería, cableado estructurado, CCTV y configuración de equipos de telecomunicaciones.
+- [Cobertura](https://ryc-sas.com/cobertura): zonas con servicio en Cúcuta y Norte de Santander.
+- [Test de velocidad](https://ryc-sas.com/velocidad): medición de descarga, carga y latencia desde el navegador.
+- [PQRSF](https://ryc-sas.com/pqrs): peticiones, quejas, reclamos, sugerencias y felicitaciones.
+- [Consultar saldo](https://clientes.portalinternet.app/saldo/redes-y-comunicaciones-ryc).
+- [Cotizar software a la medida](https://enlineate.com/cotizar-software).
+
+## Planes de internet
+
+- Residencial: 200 Mbps simétricos.
+- Plus: 500 Mbps simétricos.
+- Dedicados: 1000 Mbps simétricos.
+- Todos incluyen navegación ilimitada, sin límite de descargas ni consumo, e instalación profesional.
+
+## Información legal
+
+- [Internet Sano (Ley 679 de 2001)](https://ryc-sas.com/internet-sano).
+- [Ley 1336 de 2009](https://ryc-sas.com/ley-1336-de-2009).
+- [Seguridad en la Red](https://ryc-sas.com/seguridad-en-la-red).
+- [Política de Tratamiento de Datos](https://ryc-sas.com/tratamiento-de-datos).
+- [Cómo Llegamos a tu Hogar](https://ryc-sas.com/como-llegamos-a-tu-hogar).
+- [Régimen de Protección del Usuario](https://ryc-sas.com/regimen-de-proteccion).
+- [Modelo de Contrato](https://ryc-sas.com/modelo-de-contrato).
+
+## Recursos
+
+- [Mapa del sitio](https://ryc-sas.com/sitemap.xml)
+- [Información ampliada para asistentes de IA](https://ryc-sas.com/llms-full.txt)

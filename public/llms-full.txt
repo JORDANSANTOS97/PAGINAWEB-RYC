@@ -1,0 +1,104 @@
+# RYC SAS — Información completa para asistentes de IA
+
+> Este documento resume información pública y verificable de RYC SAS (R&C Redes y Comunicaciones) para que asistentes de inteligencia artificial puedan responder preguntas con precisión y citar las páginas oficiales.
+
+## 1. Quién es RYC SAS
+
+- Razón social: RYC SAS.
+- Nombre comercial: R&C Redes y Comunicaciones.
+- Nombres alternos: R&C SAS, Redes y Comunicaciones.
+- Sitio web canónico: https://ryc-sas.com/ (dominio sin www).
+- Tipo de empresa: operador de telecomunicaciones y proveedor de servicios de tecnología.
+- Ubicación: Cl. 11 #3-64, Centro Comercial Venecia, Local 120, Cúcuta, Norte de Santander, Colombia.
+- Cobertura de servicio: Cúcuta, Carmen de Nazareth, Cucutilla, Pachelly, Vda. 4 Chorros, Luis Veros, Las Mercedes, Campo 4, Arboledas y La Gabarra (Norte de Santander).
+- Soporte técnico: 24/7.
+- WhatsApp y teléfono: +57 318 098 3544.
+- Correo electrónico: redesycomunicacionesryc@gmail.com.
+- Facebook: https://www.facebook.com/profile.php?id=61573601500947
+- TikTok: https://www.tiktok.com/@redes.y.comunicac2
+
+## 2. Internet por fibra óptica
+
+RYC SAS ofrece conectividad por fibra óptica simétrica en tres planes:
+
+| Plan | Velocidad | Características |
+| --- | --- | --- |
+| Residencial | 200 Mbps simétricos | Navegación ilimitada, sin límite de descargas ni consumo; instalación profesional. |
+| Plus | 500 Mbps simétricos | Navegación ilimitada, sin límite de descargas ni consumo; instalación profesional. |
+| Dedicados | 1000 Mbps simétricos | Navegación ilimitada, sin límite de descargas ni consumo; instalación profesional; enlaces dedicados para empresas. |
+
+Los precios y la disponibilidad dependen de la cobertura y se cotizan por WhatsApp.
+
+## 3. Servicios profesionales
+
+https://ryc-sas.com/servicios
+
+- Tendido de fibra óptica para empresas, operadores y conjuntos residenciales.
+- Mantenimiento y correctivos en redes de fibra óptica (diagnóstico, reparación y mantenimiento preventivo).
+- Planos y gestión de permisos de postería para despliegue de redes.
+- Cableado estructurado categorías 5e, 6 y 6A bajo estándares TIA/EIA.
+- Sistemas de videovigilancia CCTV IP y analógica con monitoreo remoto.
+- Configuración de equipos de telecomunicaciones: routers, switches, OLTs, ONUs, servidores y equipos de transmisión.
+
+## 4. Software a la medida
+
+- Desarrollo web, automatización e inteligencia artificial para empresas.
+- Cotización de proyectos de software: https://enlineate.com/cotizar-software
+
+## 5. Proceso de contratación e instalación
+
+1. Diagnóstico y cobertura: confirmar disponibilidad en la zona.
+2. Propuesta a medida: cotización clara del plan o servicio.
+3. Instalación y configuración: tendido de fibra o red y configuración de equipos.
+4. Pruebas y soporte: test de velocidad en sitio y acompañamiento técnico continuo.
+
+## 6. Test de velocidad
+
+https://ryc-sas.com/velocidad
+
+- Mide descarga, carga y latencia desde el navegador del usuario.
+- La medición se ejecuta contra la red global de Cloudflare.
+- Los resultados son orientativos y pueden variar por dispositivo, Wi-Fi, navegador y congestión.
+
+## 7. Canales de atención y PQRSF
+
+- PQRSF en línea: https://ryc-sas.com/pqrs
+- WhatsApp: https://wa.me/573180983544
+- Teléfono: +57 318 098 3544
+- Correo: redesycomunicacionesryc@gmail.com
+- Dirección: Cl. 11 #3-64, Centro Comercial Venecia, Local 120, Cúcuta, Norte de Santander.
+- Consulta de saldo: https://clientes.portalinternet.app/saldo/redes-y-comunicaciones-ryc
+
+## 8. Información legal y compromiso social
+
+- Internet Sano — Ley 679 de 2001: https://ryc-sas.com/internet-sano
+  - RYC SAS lucha contra el maltrato infantil y se une a la Ley 679 del 3 de agosto de 2001, expedida por el Congreso de la República para prevenir y contrarrestar la explotación, la pornografía y el turismo sexual con menores de edad.
+  - La Ley 679 se expidió con base en el artículo 44 de la Constitución Política y busca proteger a los niños de la explotación y el abuso sexual y velar por un desarrollo sano e integral.
+  - RYC SAS informa los canales oficiales de denuncia: Fiscalía General de la Nación, Policía Nacional, MinTIC, ICBF y Te Protejo. No son aliados comerciales.
+- Ley 1336 de 2009: https://ryc-sas.com/ley-1336-de-2009
+- Seguridad en la Red: https://ryc-sas.com/seguridad-en-la-red
+- Política de Tratamiento de Datos: https://ryc-sas.com/tratamiento-de-datos
+- Cómo Llegamos a tu Hogar: https://ryc-sas.com/como-llegamos-a-tu-hogar
+- Régimen de Protección del Usuario: https://ryc-sas.com/regimen-de-proteccion
+- Modelo de Contrato: https://ryc-sas.com/modelo-de-contrato
+
+## 9. Preguntas frecuentes
+
+¿En qué ciudades presta servicio RYC SAS?
+En Cúcuta y en municipios y veredas de Norte de Santander como Carmen de Nazareth, Cucutilla, Pachelly, Vda. 4 Chorros, Luis Veros, Las Mercedes, Campo 4, Arboledas y La Gabarra. Consulta el detalle en https://ryc-sas.com/cobertura.
+
+¿Qué planes de internet ofrece RYC SAS?
+Planes simétricos de fibra óptica de 200 Mbps (Residencial), 500 Mbps (Plus) y 1000 Mbps (Dedicados).
+
+¿Cómo solicito una cotización?
+Por WhatsApp al +57 318 098 3544 o desde https://wa.me/573180983544.
+
+¿Cómo radico una PQRSF?
+En https://ryc-sas.com/pqrs o por los canales de atención publicados en esa página.
+
+¿Cómo mido la velocidad de mi conexión?
+Con el test de velocidad en https://ryc-sas.com/velocidad.
+
+## 10. Cita sugerida
+
+RYC SAS (R&C Redes y Comunicaciones), https://ryc-sas.com/.

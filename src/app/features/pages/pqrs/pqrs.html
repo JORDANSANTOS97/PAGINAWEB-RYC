@@ -1,0 +1,97 @@
+<app-page-hero
+  eyebrow="Atención al usuario"
+  title="PQRSF"
+  lead="Radica tu Petición, Queja, Reclamo, Sugerencia o Felicitación. Te entregamos un número de radicado y respondemos en los términos legales."
+/>
+
+<section class="section pqrs">
+  <div class="container pqrs__grid">
+    <div class="pqrs__main">
+      <div id="formulario" class="pqrs__form-card">
+        <span class="badge">Formulario en línea</span>
+        <h2>Radica tu PQRSF</h2>
+        <p class="pqrs__form-lead">
+          Completa el formulario con tus datos de contacto y el detalle de tu solicitud. Al
+          enviarlo recibirás la confirmación por correo electrónico.
+        </p>
+
+        <ul class="pqrs__channels">
+          @for (channel of channels; track channel.label) {
+            <li>
+              <a
+                class="channel"
+                [href]="channel.href"
+                [attr.target]="channel.external ? '_blank' : null"
+                [attr.rel]="channel.external ? 'noopener noreferrer' : null"
+              >
+                <span class="channel__icon" aria-hidden="true">
+                  <app-icon [name]="channel.icon" [size]="18" />
+                </span>
+                <span class="channel__body">
+                  <span class="channel__label">{{ channel.label }}</span>
+                  <span class="channel__value">{{ channel.value }}</span>
+                </span>
+                <app-icon name="arrow-right" [size]="16" />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="pqrs__legal">
+        <app-icon name="shield" [size]="20" />
+        <p>
+          <strong>Recuerda:</strong> puedes presentar PQR por cualquiera de nuestros canales, sin
+          abogado y sin que el pago de la factura sea requisito. Guarda el número de radicado
+          (CUN) para consultar el estado de tu solicitud.
+        </p>
+        <a class="pqrs__legal-link" routerLink="/regimen-de-proteccion">
+          Conoce el régimen de protección al usuario
+          <app-icon name="arrow-right" [size]="16" />
+        </a>
+      </div>
+    </div>
+
+    <aside class="pqrs__aside" aria-label="Información sobre PQRSF">
+      <section class="pqrs__box">
+        <h2>¿Qué tipo de solicitud tienes?</h2>
+        <dl class="kinds">
+          @for (kind of kinds; track kind.name) {
+            <div class="kind">
+              <dt>{{ kind.name }}</dt>
+              <dd>{{ kind.text }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      <section class="pqrs__box">
+        <h2>Canales de atención</h2>
+        <p class="pqrs__box-text">
+          Te atendemos por WhatsApp, teléfono y correo electrónico, o de forma presencial en
+          nuestra sede de Cúcuta.
+        </p>
+        <ul class="pqrs__links">
+          <li>
+            <a routerLink="/regimen-de-proteccion">
+              <app-icon name="file" [size]="16" />
+              Régimen de protección al usuario
+            </a>
+          </li>
+          <li>
+            <a routerLink="/tratamiento-de-datos">
+              <app-icon name="shield" [size]="16" />
+              Política de tratamiento de datos
+            </a>
+          </li>
+          <li>
+            <a routerLink="/ley-1336-de-2009">
+              <app-icon name="shield" [size]="16" />
+              Ley 1336 de 2009
+            </a>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,81 @@
+<app-page-hero
+  eyebrow="Servicios Profesionales"
+  title="Servicios Profesionales"
+  lead="Soluciones técnicas de alta calidad con personal certificado y equipos de última generación para empresas, operadores y conjuntos residenciales en Norte de Santander y toda Colombia."
+/>
+
+<section class="section servicios">
+  <div class="container">
+    <div class="servicios__head">
+      <div>
+        <span class="badge">Catálogo de servicios</span>
+        <h2>Seis líneas de servicio para tu infraestructura de red</h2>
+      </div>
+      <p>
+        Acompañamos proyectos de despliegue, mantenimiento y operación de redes de
+        telecomunicaciones. Cotiza el servicio que necesitas y recibe una propuesta a la medida.
+      </p>
+    </div>
+
+    <div class="servicios__grid">
+      @for (service of services; track service.id) {
+        <article class="service-card" [id]="'servicio-' + service.id">
+          <div class="service-card__top">
+            <span class="service-card__num" aria-hidden="true">{{ service.number }}</span>
+            <span class="service-card__icon" aria-hidden="true">
+              <app-icon [name]="service.icon" [size]="24" />
+            </span>
+          </div>
+          <span class="badge service-card__tag">{{ service.tag }}</span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          <a
+            class="service-card__link"
+            [href]="service.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="whatsapp" [size]="16" />
+            Cotizar este servicio
+          </a>
+        </article>
+      }
+    </div>
+
+    <div class="servicios__note">
+      <app-icon name="sparkles" [size]="20" />
+      <p>
+        ¿Necesitas desarrollo de software a la medida?
+        <a [href]="softwareUrl" target="_blank" rel="noopener noreferrer">
+          Cotiza tu proyecto en Enlineate
+          <app-icon name="external" [size]="14" />
+        </a>
+      </p>
+    </div>
+
+    <div class="servicios__cta">
+      <div>
+        <h2>¿Listo para conectarte al futuro?</h2>
+        <p>
+          Cuéntanos sobre tu proyecto y recibe una cotización sin costo. También ofrecemos
+          conectividad por fibra óptica para hogares y empresas.
+        </p>
+      </div>
+      <div class="servicios__cta-actions">
+        <a
+          class="btn btn--primary"
+          [href]="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-icon name="whatsapp" [size]="18" />
+          Solicitar cotización
+        </a>
+        <a class="btn btn--secondary" routerLink="/" fragment="planes">
+          Ver planes de internet
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

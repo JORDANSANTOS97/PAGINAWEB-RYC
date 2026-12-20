@@ -1,0 +1,63 @@
+<app-page-hero
+  [eyebrow]="page().eyebrow"
+  [title]="page().title"
+  [lead]="page().lead"
+/>
+
+<section class="section legal">
+  <div class="container legal__article">
+    @for (section of page().sections; track section.id) {
+      <section class="legal-section" [id]="section.id">
+        <h2>{{ section.title }}</h2>
+
+        @for (paragraph of section.paragraphs ?? []; track $index) {
+          <p class="legal-section__p">{{ paragraph }}</p>
+        }
+
+        @if (section.items?.length) {
+          <ul class="legal-list" [class.legal-list--ordered]="section.ordered === true">
+            @for (item of section.items ?? []; track $index) {
+              <li>
+                @if (section.ordered === true) {
+                  <span class="legal-list__num" aria-hidden="true">{{ $index + 1 }}</span>
+                } @else {
+                  <span class="legal-list__check" aria-hidden="true">
+                    <app-icon name="check" [size]="13" />
+                  </span>
+                }
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (section.note) {
+          <p class="legal-note">
+            <app-icon name="shield" [size]="18" />
+            <span>{{ section.note }}</span>
+          </p>
+        }
+
+        @if (section.resources?.length) {
+          <app-resource-list [resources]="section.resources ?? []" />
+        }
+      </section>
+    }
+
+    <div class="legal-help">
+      <div>
+        <strong>¿Tienes dudas sobre esta información?</strong>
+        <span>Escríbenos y te orientamos por el canal que prefieras.</span>
+      </div>
+      <a
+        class="btn btn--primary btn--sm"
+        [href]="helpUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <app-icon name="whatsapp" [size]="16" />
+        Escribir por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>

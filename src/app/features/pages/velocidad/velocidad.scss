@@ -37,8 +37,7 @@
   font-weight: 500;
 }
 
-.velocidad__gauges,
-.results__grid {
+.velocidad__gauges {
   display: grid;
   gap: 1.5rem;
   margin: 1.5rem 0;
@@ -47,6 +46,19 @@
 @media (min-width: 1024px) {
   .velocidad__gauges {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.results__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 1.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .results__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -195,21 +207,12 @@
 .result-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.3rem;
-  padding: 1rem;
+  padding: 0.9rem 1rem;
   border-radius: var(--radius-md);
   background: var(--color-surface-white);
   box-shadow: var(--shadow-card);
-}
-
-@media (min-width: 1024px) {
-  .result-item {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 240px;
-  }
 }
 
 .result-item__label {
@@ -354,46 +357,8 @@
 .stability-bar__fill {
   height: 100%;
   border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #38a169, #48bb78, #68d391, #9ae6b4);
   transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stability-bar__fill[style*="--stability"],
-.stability-bar__fill {
-  background: linear-gradient(90deg, var(--color-brand-primary), var(--color-brand-navy));
-}
-
-@media (min-width: 360px) {
-  .stability-bar__fill {
-    background: linear-gradient(
-      90deg,
-      #38a169 0%,
-      #48bb78 30%,
-      #68d391 60%,
-      #9ae6b4 100%
-    );
-  }
-}
-
-@media (min-width: 1024px) {
-  .stability-bar__fill {
-    background: linear-gradient(
-      90deg,
-      #38a169 0%,
-      #48bb78 30%,
-      #68d391 60%,
-      #9ae6b4 100%
-    );
-  }
-}
-
-.stability-bar__fill {
-  background: var(--color-brand-primary);
-}
-
-@media (min-width: 1024px) {
-  .stability-bar__fill {
-    background: linear-gradient(90deg, #38a169, #48bb78, #68d391, #9ae6b4);
-  }
 }
 
 /* Diagnóstico de red */

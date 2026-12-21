@@ -77,13 +77,13 @@
                   <path
                     class="flow-chart__line flow-chart__line--download"
                     [attr.d]="downloadPath()"
-                    [attr.stroke-width]="flowData().length > 1 ? 2.5 : 0"
+                    [attr.stroke-width]="flowPoints().length > 1 ? 2.5 : 0"
                     filter="url(#glow)"
                   />
                   <path
                     class="flow-chart__line flow-chart__line--upload"
                     [attr.d]="uploadPath()"
-                    [attr.stroke-width]="flowData().length > 1 ? 2 : 0"
+                    [attr.stroke-width]="flowPoints().length > 1 ? 2 : 0"
                     filter="url(#glow)"
                   />
                   @for (point of flowPoints(); track $index) {
@@ -141,26 +141,28 @@
         </div>
       }
 
-      <div class="velocidad__progress" *ngIf="running()">
-        <div
-          class="velocidad__track"
-          role="progressbar"
-          aria-label="Progreso del test de velocidad"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          [attr.aria-valuenow]="progressPercent()"
-        >
-          <span class="velocidad__bar" [style.width.%]="progressPercent()"></span>
+      @if (running() || phase() === 'error' || phase() === 'cancelled') {
+        <div class="velocidad__progress">
+          <div
+            class="velocidad__track"
+            role="progressbar"
+            aria-label="Progreso del test de velocidad"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="progressPercent()"
+          >
+            <span class="velocidad__bar" [style.width.%]="progressPercent()"></span>
+          </div>
+          <p
+            class="velocidad__status"
+            [class.velocidad__status--error]="phase() === 'error'"
+            role="status"
+            aria-live="polite"
+          >
+            {{ statusText() }}
+          </p>
         </div>
-        <p
-          class="velocidad__status"
-          [class.velocidad__status--error]="phase() === 'error'"
-          role="status"
-          aria-live="polite"
-        >
-          {{ statusText() }}
-        </p>
-      </div>
+      }
 
       <div class="velocidad__actions">
         @if (running()) {
@@ -251,30 +253,32 @@
       </section>
     </div>
 
-    <div class="velocidad__cta" *ngIf="done()">
-      <div>
-        <h2>¿Los resultados no coinciden con tu plan?</h2>
-        <p>
-          Si tu velocidad está muy por debajo de lo contratado, repórtalo: revisamos tu conexión y
-          te acompañamos en la solución.
-        </p>
+    @if (done()) {
+      <div class="velocidad__cta">
+        <div>
+          <h2>¿Los resultados no coinciden con tu plan?</h2>
+          <p>
+            Si tu velocidad está muy por debajo de lo contratado, repórtalo: revisamos tu conexión y
+            te acompañamos en la solución.
+          </p>
+        </div>
+        <div class="velocidad__cta-actions">
+          <a
+            class="btn btn--primary"
+            [href]="reportUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <app-icon name="whatsapp" [size]="18" />
+            Reportar una falla
+          </a>
+          <a class="btn btn--secondary" routerLink="/pqrs">
+            Radicar PQRSF
+            <app-icon name="arrow-right" [size]="18" />
+          </a>
+        </div>
       </div>
-      <div class="velocidad__cta-actions">
-        <a
-          class="btn btn--primary"
-          [href]="reportUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <app-icon name="whatsapp" [size]="18" />
-          Reportar una falla
-        </a>
-        <a class="btn btn--secondary" routerLink="/pqrs">
-          Radicar PQRSF
-          <app-icon name="arrow-right" [size]="18" />
-        </a>
-      </div>
-    </div>
+    }
 
     <p class="velocidad__disclaimer">
       Los resultados son orientativos y pueden variar según el dispositivo, la red Wi-Fi, el

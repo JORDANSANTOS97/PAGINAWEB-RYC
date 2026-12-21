@@ -7,7 +7,6 @@ import {
   signal,
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SignalCursor } from './core/services/signal-cursor';
 import { SeoService } from './core/services/seo.service';
 import { SnowEffect } from './core/services/snow-effect';
 import { Footer } from './layout/footer/footer';
@@ -33,7 +32,6 @@ export class App {
 
   constructor() {
     inject(SeoService).init();
-    inject(SignalCursor);
     inject(SnowEffect);
 
     afterNextRender(() => {

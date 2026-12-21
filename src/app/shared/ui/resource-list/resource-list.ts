@@ -70,13 +70,11 @@ import { Icon, type IconName } from '../icon/icon';
       color: var(--text-primary);
       transition:
         border-color var(--dur-fast) var(--ease-out),
-        background-color var(--dur-fast) var(--ease-out),
-        transform var(--dur-fast) var(--ease-out);
+        background-color var(--dur-fast) var(--ease-out);
 
       &:hover {
         border-color: var(--color-brand-secondary);
         background: var(--color-surface-tint);
-        transform: translateX(2px);
       }
     }
 
@@ -90,6 +88,15 @@ import { Icon, type IconName } from '../icon/icon';
       border-radius: var(--radius-md);
       background: var(--color-surface-ice);
       color: var(--color-brand-primary);
+      transition:
+        background-color var(--dur-base) var(--ease-out),
+        color var(--dur-base) var(--ease-out);
+    }
+
+    .res:hover .res__icon,
+    .res:focus-visible .res__icon {
+      background: var(--color-brand-primary);
+      color: #fff;
     }
 
     .res__body {
@@ -118,11 +125,12 @@ import { Icon, type IconName } from '../icon/icon';
     .res__arrow {
       flex-shrink: 0;
       color: var(--color-brand-primary);
-      transition: transform var(--dur-fast) var(--ease-out);
+      transition: color var(--dur-fast) var(--ease-out);
     }
 
-    .res:hover .res__arrow {
-      transform: translateX(3px);
+    .res:hover .res__arrow,
+    .res:focus-visible .res__arrow {
+      color: var(--color-brand-navy);
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

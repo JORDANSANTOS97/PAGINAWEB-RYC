@@ -1,0 +1,154 @@
+/* Microinteracciones R&C — cursor de señal.
+   Acompaña al puntero con un nodo pequeño y dos arcos sutiles.
+   No reemplaza el cursor nativo y no interfiere con la interacción. */
+
+.signal-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 250;
+  display: block;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  pointer-events: none;
+  color: var(--color-brand-primary);
+  will-change: transform, opacity;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.signal-cursor.is-visible {
+  opacity: 0.72;
+}
+
+.signal-cursor__arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  opacity: 0.34;
+}
+
+.signal-cursor__arc--inner {
+  stroke-width: 1.4;
+}
+
+.signal-cursor__arc--outer {
+  stroke-width: 1.1;
+  opacity: 0.2;
+}
+
+.signal-cursor__dot {
+  fill: currentColor;
+  opacity: 0.72;
+}
+
+.signal-cursor.is-linked {
+  color: var(--color-brand-navy);
+
+  .signal-cursor__arc--inner {
+    opacity: 0.6;
+  }
+
+  .signal-cursor__arc--outer {
+    opacity: 0.38;
+  }
+
+  .signal-cursor__dot {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .signal-cursor {
+    transition: opacity 160ms var(--ease-out);
+  }
+
+  .signal-cursor.is-pressed {
+    .signal-cursor__arc--inner {
+      animation: signal-cursor-arc 220ms var(--ease-out) both;
+    }
+
+    .signal-cursor__dot {
+      animation: signal-cursor-dot 220ms var(--ease-out) both;
+    }
+  }
+}
+
+@keyframes signal-cursor-arc {
+  0% {
+    opacity: 0.15;
+  }
+  55% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes signal-cursor-dot {
+  0% {
+    opacity: 0.4;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.82;
+  }
+}
+
+/* Snow effect for festive periods (Dec 1 - Jan 1) */
+.snow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10vh;
+  color: #ffffff;
+  font-size: 1.2em;
+  opacity: 0.75;
+  pointer-events: none;
+  user-select: none;
+  animation: fall linear infinite, drift ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .snowflake {
+    animation-name: fall, drift;
+  }
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(140vh) rotate(720deg);
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}

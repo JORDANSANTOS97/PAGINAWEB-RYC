@@ -53,13 +53,11 @@
   color: #fff;
   transition:
     background-color var(--dur-fast) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
+    border-color var(--dur-fast) var(--ease-out);
 
   &:hover {
     background: var(--color-brand-primary);
     border-color: var(--color-brand-secondary);
-    transform: translateY(-2px);
   }
 }
 
@@ -144,8 +142,34 @@
   color: rgba(255, 255, 255, 0.66);
 }
 
+.site-footer__bottom-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.35rem;
+}
+
 .site-footer__bottom-place {
+  margin: 0;
   letter-spacing: 0.02em;
+}
+
+.site-footer__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  color: rgba(208, 227, 255, 0.92);
+}
+
+.site-footer__status--offline {
+  color: #ffd7d7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer__status {
+    transition: color var(--dur-base) var(--ease-out);
+  }
 }
 
 @media (min-width: 640px) {

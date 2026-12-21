@@ -1,19 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Infraestructura de telecomunicaciones y redes">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#334EAC"/><stop offset="1" stop-color="#081F5C"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.6">
-      <stop offset="0" stop-color="#7096D1" stop-opacity=".45"/><stop offset="1" stop-color="#7096D1" stop-opacity="0"/>
-    </radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#D0E3FF" stroke-opacity=".08"/>
-    </pattern>
-  </defs>
-  <rect width="800" height="500" fill="url(#bg)"/>
-  <rect width="800" height="500" fill="url(#grid)"/>
-  <rect width="800" height="500" fill="url(#glow)"/>
-  <circle cx="400" cy="250" r="178" fill="none" stroke="#D0E3FF" stroke-opacity=".22" stroke-width="2" stroke-dasharray="10 12"/>
+  <rect width="800" height="500" fill="#081F5C"/>
   <g fill="none" stroke="#E7F1FF" stroke-width="10" stroke-linecap="round">
     <path d="M400 250 L262 168 M400 250 L546 162 M400 250 L574 348 M400 250 L246 360 M400 250 L400 412" stroke-opacity=".85"/>
     <circle cx="400" cy="250" r="34" fill="#334EAC"/>

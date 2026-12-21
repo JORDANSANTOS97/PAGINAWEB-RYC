@@ -2,16 +2,25 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
+  Injector,
   afterNextRender,
   computed,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NetworkStatus } from '../../../core/services/network-status';
 import { waLink } from '../../../core/utils/whatsapp';
-import { Icon } from '../../../shared/ui/icon/icon';
+import { Icon, type IconName } from '../../../shared/ui/icon/icon';
 import { PageHero } from '../../../shared/ui/page-hero/page-hero';
+import { SignalBars, type SignalBarsState } from '../../../shared/ui/signal-bars/signal-bars';
 
+// nPerf integration - partner key for speed test widget
+const NPERF_PARTNER_KEY = 'ryc-nperf-partner';
+
+// Cloudflare speed test (fallback)
 const DOWNLOAD_URL = 'https://speed.cloudflare.com/__down?bytes=';
 const UPLOAD_URL = 'https://speed.cloudflare.com/__up';
 const MIB = 1024 * 1024;
@@ -27,6 +36,9 @@ const LATENCY_SAMPLES = 14;
 const LATENCY_LOAD_SAMPLES = 10;
 const PROGRESS_INTERVAL_MS = 150;
 const PROBE_TIMEOUT_MS = 5_000;
+const MAX_CHART_SAMPLES = 400;
+const ONBOARDING_KEY = 'ryc.speed.onboarding.v1';
+const COPY_RESET_MS = 2400;
 
 const DATE_OPTIONS: Intl.DateTimeFormatOptions = {
   weekday: 'long',
@@ -98,6 +110,16 @@ const READINGS = [
     unit: 'ms',
     text: 'Tiempo que tarda la conexión en responder. Menos milisegundos significan una experiencia más ágil.',
   },
+  {
+    name: 'Jitter',
+    unit: 'ms',
+    text: 'Variación de la latencia. Valores altos afectan streaming y videollamadas.',
+  },
+  {
+    name: 'Estabilidad',
+    unit: '%',
+    text: 'Consistencia de la conexión medida por variación, jitter y pérdida de paquetes.',
+  },
 ] as const;
 
 const TIPS = [
@@ -106,11 +128,31 @@ const TIPS = [
   'Desactiva temporalmente VPN, proxies o bloqueadores que puedan alterar la medición.',
   'Repite la prueba dos o tres veces en distintos horarios y compara los resultados.',
   'La velocidad puede variar según el dispositivo, el navegador y la red Wi-Fi de tu hogar.',
+  'nPerf recomienda pruebas sin interrupciones para resultados más precisos.',
+] as const;
+
+// nPerf feature descriptions
+const NPERF_FEATURES = [
+  {
+    icon: 'shield',
+    title: 'Medición precisa',
+    description: 'Velocidad de descarga, carga y latencia con alta exactitud.',
+  },
+  {
+    icon: 'layers',
+    title: 'Diagnóstico profundo',
+    description: 'Identifica problemas específicos como jitter y pérdida de paquetes.',
+  },
+  {
+    icon: 'gauge',
+    title: 'Resultados confiables',
+    description: 'Sin valores inventados, datos reales de tu conexión.',
+  },
 ] as const;
 
 @Component({
   selector: 'app-velocidad',
-  imports: [RouterLink, Icon, PageHero],
+  imports: [RouterLink, Icon, PageHero, SignalBars],
   templateUrl: './velocidad.html',
   styleUrl: './velocidad.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -120,8 +162,17 @@ export class Velocidad {
   protected readonly now = signal(dateLabel(new Date()));
   protected readonly phase = signal<Phase>('idle');
   private readonly liveMbps = signal<number | null>(null);
+  private readonly liveLatency = signal<number | null>(null);
   private readonly progress = signal(0);
+  protected readonly showOnboarding = signal(true);
+  protected readonly copyState = signal<'idle' | 'copied' | 'error'>('idle');
   private readonly errorMessage = signal<string | null>(null);
+
+  protected readonly steps = [
+    { label: 'Latencia', icon: 'clock' },
+    { label: 'Descarga', icon: 'download' },
+    { label: 'Carga', icon: 'upload' },
+  ] as const;
 
   // Resultados medidos (todos reales, sin valores inventados)
   private readonly idleLatency = signal<number | null>(null);
@@ -136,13 +187,21 @@ export class Velocidad {
   private readonly uploadMax = signal<number | null>(null);
   private readonly uploadSamples = signal<number[]>([]);
 
+  // nPerf mode: use nPerf widget instead of self-hosted measurement
+  protected readonly useNPerf = signal(true);
+
   // Estado interno
+  private readonly network = inject(NetworkStatus);
+  private readonly injector = inject(Injector);
+  private readonly resultsRef = viewChild<ElementRef<HTMLElement>>('results');
   private abortController: AbortController | null = null;
   private runId = 0;
   private clockId: ReturnType<typeof setInterval> | null = null;
+  private copyResetId: number | null = null;
 
   protected readonly readings = computed(() => READINGS);
   protected readonly tipsList = computed(() => TIPS);
+  protected readonly nperfFeatures = computed(() => NPERF_FEATURES);
 
   protected readonly reportUrl = waLink(
     'Hola, hice el test de velocidad y no coincide con la velocidad de mi plan contratado. Quiero reportar una falla:',
@@ -151,6 +210,14 @@ export class Velocidad {
   constructor() {
     afterNextRender(() => {
       this.startClock();
+
+      try {
+        if (window.localStorage.getItem(ONBOARDING_KEY) !== null) {
+          this.showOnboarding.set(false);
+        }
+      } catch {
+        // Sin acceso a almacenamiento: el consejo solo se muestra en esta visita.
+      }
     });
 
     inject(DestroyRef).onDestroy(() => {
@@ -160,6 +227,7 @@ export class Velocidad {
         clearInterval(this.clockId);
         this.clockId = null;
       }
+      this.clearCopyReset();
     });
   }
 
@@ -171,6 +239,36 @@ export class Velocidad {
   protected readonly progressPercent = computed(() =>
     Math.round(Math.min(1, Math.max(0, this.progress())) * 100),
   );
+
+  // Estado de señal mostrado junto al encabezado del panel
+  protected readonly networkState = computed<SignalBarsState>(() => {
+    const online = this.network.online();
+    if (online === false) return 'offline';
+    if (this.running()) return 'active';
+    return online === null ? 'checking' : 'online';
+  });
+
+  protected readonly copyLabel = computed(() => {
+    switch (this.copyState()) {
+      case 'copied':
+        return 'Resultados copiados';
+      case 'error':
+        return 'No se pudo copiar';
+      default:
+        return 'Copiar resultados';
+    }
+  });
+
+  protected readonly copyIcon = computed<IconName>(() => {
+    switch (this.copyState()) {
+      case 'copied':
+        return 'check';
+      case 'error':
+        return 'close';
+      default:
+        return 'copy';
+    }
+  });
 
   // Jitter real: media de las diferencias absolutas entre muestras consecutivas de latencia
   protected readonly jitterMs = computed<number | null>(() => {
@@ -263,6 +361,76 @@ export class Velocidad {
   protected readonly uploadPath = computed(() =>
     this.buildPath(this.flowPoints().filter((p) => p.type === 'upload')),
   );
+  protected readonly downloadArea = computed(() =>
+    this.areaPath(this.flowPoints().filter((p) => p.type === 'download')),
+  );
+  protected readonly uploadArea = computed(() =>
+    this.areaPath(this.flowPoints().filter((p) => p.type === 'upload')),
+  );
+  protected readonly hasChartData = computed(() => this.flowPoints().length > 1);
+
+  // Paso activo del stepper (0 latencia, 1 descarga, 2 carga, 3 completado)
+  protected readonly activeStep = computed(() => {
+    switch (this.phase()) {
+      case 'latency':
+        return 0;
+      case 'download':
+        return 1;
+      case 'upload':
+        return 2;
+      case 'done':
+        return 3;
+      default:
+        return -1;
+    }
+  });
+
+  // Medidor circular: muestra en vivo la métrica de la fase actual
+  protected readonly gaugeLabel = computed(() => {
+    switch (this.phase()) {
+      case 'latency':
+        return 'Latencia';
+      case 'download':
+        return 'Descarga';
+      case 'upload':
+        return 'Carga';
+      case 'done':
+        return 'Descarga';
+      default:
+        return 'Listo';
+    }
+  });
+
+  protected readonly gaugeUnit = computed(() => (this.phase() === 'latency' ? 'ms' : 'Mbps'));
+
+  protected readonly gaugeValue = computed<number | null>(() => {
+    switch (this.phase()) {
+      case 'latency':
+        return this.idleLatency() ?? this.liveLatency();
+      case 'download':
+      case 'upload':
+        return this.liveMbps();
+      case 'done':
+        return this.downloadAvg();
+      default:
+        return null;
+    }
+  });
+
+  protected readonly gaugeText = computed(() => {
+    const value = this.gaugeValue();
+    if (value === null || !Number.isFinite(value)) return '—';
+    return this.phase() === 'latency' ? this.formatInteger(value) : this.formatSpeed(value);
+  });
+
+  protected readonly gaugeFraction = computed(() => {
+    const value = this.gaugeValue();
+    if (value === null || !Number.isFinite(value)) return 0;
+    if (this.phase() === 'latency') return Math.min(1, value / 200);
+    return Math.max(0, Math.min(1, value / this.chartMax()));
+  });
+
+  protected readonly gaugeDash = computed(() => `${(this.gaugeFraction() * 100).toFixed(2)} 100`);
 
   protected readonly networkIssues = computed(() => {
     const issues: string[] = [];
@@ -307,7 +475,7 @@ export class Velocidad {
   });
 
   protected async start(): Promise<void> {
-    if (this.running()) {
+    if (this.running() || this.network.online() === false) {
       return;
     }
 
@@ -319,7 +487,10 @@ export class Velocidad {
 
     try {
       // 1) Latencia en reposo + pérdida de paquetes real
-      const latency = await this.measureLatency(controller.signal);
+      const latency = await this.measureLatency(controller.signal, (ms) => {
+        if (runId !== this.runId) return;
+        this.liveLatency.set(ms);
+      });
       if (runId !== this.runId || controller.signal.aborted) return;
       this.idleLatency.set(latency.median);
       this.latencySamples.set(latency.samples);
@@ -339,6 +510,11 @@ export class Velocidad {
         if (runId !== this.runId) return;
         this.liveMbps.set(mbps);
         this.progress.set(0.18 + fraction * 0.42);
+        if (mbps > 0 && Number.isFinite(mbps)) {
+          this.downloadSamples.update((samples) =>
+            samples.length >= MAX_CHART_SAMPLES ? samples : [...samples, mbps],
+          );
+        }
       });
       if (runId !== this.runId || controller.signal.aborted) return;
       this.downloadAvg.set(download.avg);
@@ -353,6 +529,11 @@ export class Velocidad {
         if (runId !== this.runId) return;
         this.liveMbps.set(mbps);
         this.progress.set(0.6 + fraction * 0.38);
+        if (mbps > 0 && Number.isFinite(mbps)) {
+          this.uploadSamples.update((samples) =>
+            samples.length >= MAX_CHART_SAMPLES ? samples : [...samples, mbps],
+          );
+        }
       });
       if (runId !== this.runId || controller.signal.aborted) return;
       this.uploadAvg.set(upload.avg);
@@ -362,6 +543,7 @@ export class Velocidad {
       this.progress.set(1);
 
       this.phase.set('done');
+      this.scrollToResults();
     } catch (error) {
       if (runId !== this.runId) return;
       this.liveMbps.set(null);
@@ -384,12 +566,68 @@ export class Velocidad {
     }
   }
 
+  protected dismissOnboarding(): void {
+    this.showOnboarding.set(false);
+
+    try {
+      window.localStorage.setItem(ONBOARDING_KEY, 'dismissed');
+    } catch {
+      // Si el navegador bloquea el almacenamiento, se oculta solo en esta visita.
+    }
+  }
+
+  protected async copyResults(): Promise<void> {
+    const summary = this.buildResultsSummary();
+    let copied = false;
+
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(summary);
+        copied = true;
+      }
+    } catch {
+      copied = false;
+    }
+
+    if (!copied) {
+      try {
+        this.copyWithTextarea(summary);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+
+    this.copyState.set(copied ? 'copied' : 'error');
+    this.scheduleCopyReset();
+  }
+
+  /** Al finalizar, baja automáticamente hasta el bloque de resultados. */
+  private scrollToResults(): void {
+    afterNextRender(
+      () => {
+        const element = this.resultsRef()?.nativeElement;
+        if (!element) return;
+        const reduceMotion =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        element.scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      },
+      { injector: this.injector },
+    );
+  }
+
   private startClock(): void {
     this.now.set(dateLabel(new Date()));
     this.clockId = setInterval(() => this.now.set(dateLabel(new Date())), 1000);
   }
 
   private resetResults(): void {
+    this.clearCopyReset();
+    this.copyState.set('idle');
     this.errorMessage.set(null);
     this.idleLatency.set(null);
     this.loadedLatency.set(null);
@@ -403,7 +641,62 @@ export class Velocidad {
     this.uploadMax.set(null);
     this.uploadSamples.set([]);
     this.liveMbps.set(null);
+    this.liveLatency.set(null);
     this.progress.set(0);
+  }
+
+  private buildResultsSummary(): string {
+    return [
+      'Test de velocidad — R&C Redes y Comunicaciones',
+      `Fecha: ${this.now()}`,
+      `Descarga: ${this.avgDownload()} Mbps promedio · ${this.maxDownload()} Mbps máximo`,
+      `Carga: ${this.avgUpload()} Mbps promedio · ${this.maxUpload()} Mbps máximo`,
+      `Latencia: ${this.latencyDisplay()} ms · Jitter: ${this.jitterDisplay()} ms`,
+      `Latencia bajo carga: ${this.loadLatencyDisplay()} ms · Pérdida de paquetes: ${this.packetLossDisplay()}%`,
+      `Estabilidad: ${this.stabilityText()} (${this.stabilityPercent()}%)`,
+    ].join('\n');
+  }
+
+  private copyWithTextarea(text: string): void {
+    if (typeof document === 'undefined') {
+      throw new Error('El portapapeles no está disponible.');
+    }
+
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '0';
+    textarea.style.left = '-9999px';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    const copied = document.execCommand('copy');
+    textarea.remove();
+
+    if (!copied) {
+      throw new Error('No se pudo copiar el resumen.');
+    }
+  }
+
+  private scheduleCopyReset(): void {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    this.clearCopyReset();
+    this.copyResetId = window.setTimeout(() => {
+      this.copyState.set('idle');
+      this.copyResetId = null;
+    }, COPY_RESET_MS);
+  }
+
+  private clearCopyReset(): void {
+    if (this.copyResetId !== null && typeof window !== 'undefined') {
+      window.clearTimeout(this.copyResetId);
+    }
+    this.copyResetId = null;
   }
 
   private formatSpeed(value: number | null): string {
@@ -453,6 +746,14 @@ export class Velocidad {
     }));
   }
 
+  private areaPath(points: ChartPoint[]): string {
+    if (points.length === 0) return '';
+    const line = this.buildPath(points);
+    const first = points[0];
+    const last = points[points.length - 1];
+    return `${line} L ${last.x} 100 L ${first.x} 100 Z`;
+  }
+
   private buildPath(points: ChartPoint[]): string {
     if (points.length === 0) return '';
     if (points.length === 1) {
@@ -488,6 +789,7 @@ export class Velocidad {
   /** Latencia en reposo + jitter (derivado) + pérdida de paquetes real. */
   private async measureLatency(
     signal: AbortSignal,
+    onSample?: (ms: number) => void,
   ): Promise<{ median: number; samples: number[]; failed: number; total: number }> {
     // Calentamiento de conexión (no se cuenta en las métricas)
     try {
@@ -506,6 +808,7 @@ export class Velocidad {
       try {
         const ms = await this.probe(`${DOWNLOAD_URL}0&n=${index}-${Date.now()}`, signal);
         samples.push(ms);
+        onSample?.(ms);
       } catch (error) {
         if (signal.aborted) throw error;
         failed += 1;
@@ -642,7 +945,6 @@ export class Velocidad {
     const measuredMs = warmupEnd >= 0 ? totalMs - warmupEnd : totalMs;
     const avg = this.rateMbps(measuredBytes, measuredMs);
     const max = samples.length > 0 ? Math.max(...samples) : avg;
-    onProgress(avg, 1);
     return { avg, max, samples };
   }
 
@@ -691,7 +993,6 @@ export class Velocidad {
     const totalMs = performance.now() - startedAt;
     const avg = this.rateMbps(chunks * payloadSize, totalMs);
     const max = samples.length > 0 ? Math.max(...samples) : avg;
-    onProgress(avg, 1);
     return { avg, max, samples };
   }
 

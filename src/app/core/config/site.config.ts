@@ -83,7 +83,7 @@ export const SITE = {
   saldoUrl: 'https://clientes.portalinternet.app/saldo/redes-y-comunicaciones-ryc',
   softwareUrl: 'https://enlineate.com/cotizar-software',
   social: {
-    facebook: 'https://www.facebook.com/profile.php?id=61573601500947',
+    facebook: 'https://www.facebook.com/share/1QPXF4XM6a/?mibextid=wwXIfr',
     tiktok: 'https://www.tiktok.com/@redes.y.comunicac2',
   },
   ogImage: '/assets/img/og-ryc.jpg',

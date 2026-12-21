@@ -20,12 +20,7 @@
     <div class="servicios__grid">
       @for (service of services; track service.id) {
         <article class="service-card" [id]="'servicio-' + service.id">
-          <div class="service-card__top">
-            <span class="service-card__num" aria-hidden="true">{{ service.number }}</span>
-            <span class="service-card__icon" aria-hidden="true">
-              <app-icon [name]="service.icon" [size]="24" />
-            </span>
-          </div>
+          <span class="service-card__num" aria-hidden="true">{{ service.number }}</span>
           <span class="badge service-card__tag">{{ service.tag }}</span>
           <h3>{{ service.title }}</h3>
           <p>{{ service.description }}</p>

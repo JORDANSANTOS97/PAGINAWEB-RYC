@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LEGAL_LINKS, SERVICES, SITE } from '../../core/config/site.config';
+import { NetworkStatus } from '../../core/services/network-status';
 import { Icon } from '../../shared/ui/icon/icon';
 import { Logo } from '../../shared/ui/logo/logo';
+import { SignalBars, type SignalBarsState } from '../../shared/ui/signal-bars/signal-bars';
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, Icon, Logo],
+  imports: [RouterLink, Icon, Logo, SignalBars],
   templateUrl: './footer.html',
   styleUrl: './footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,6 +18,21 @@ export class Footer {
   protected readonly services = SERVICES;
   protected readonly legalLinks = LEGAL_LINKS;
   protected readonly year = 2024;
+
+  private readonly network = inject(NetworkStatus);
+
+  protected readonly networkState = computed<SignalBarsState>(() => {
+    const online = this.network.online();
+    return online === null ? 'checking' : online ? 'online' : 'offline';
+  });
+
+  protected readonly networkLabel = computed(() => {
+    const online = this.network.online();
+    if (online === null) {
+      return 'Estado de red';
+    }
+    return online ? 'En línea' : 'Sin conexión';
+  });
 
   protected readonly quickLinks = [
     { label: 'Inicio', link: '/', fragment: undefined },

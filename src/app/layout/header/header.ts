@@ -48,7 +48,6 @@ export class Header {
   protected readonly places = COVERAGE_PLACES;
   protected readonly legalLinks = LEGAL_LINKS;
   protected readonly saldoUrl = SITE.saldoUrl;
-  protected readonly softwareUrl = SITE.softwareUrl;
   protected readonly whatsappUrl = waLink(WA_DEFAULT_MESSAGE);
 
   protected readonly scrolled = signal(false);

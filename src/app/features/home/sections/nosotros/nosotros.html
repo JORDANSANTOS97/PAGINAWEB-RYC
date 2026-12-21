@@ -30,9 +30,6 @@
     <div class="nosotros__pillars">
       @for (pillar of pillars; track pillar.id) {
         <article class="pillar">
-          <span class="pillar__icon" aria-hidden="true">
-            <app-icon [name]="pillar.icon" [size]="22" />
-          </span>
           <h3>{{ pillar.title }}</h3>
           <p>{{ pillar.text }}</p>
         </article>

@@ -22,17 +22,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-surface-white);
-  box-shadow: var(--shadow-card);
-  transition:
-    border-color var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out);
-
-  &:hover {
-    transform: translateX(3px);
-    border-color: var(--color-brand-secondary);
-    box-shadow: 0 12px 30px rgba(8, 31, 92, 0.08);
-  }
 }
 
 .step__num {
@@ -48,7 +37,6 @@
   font-family: var(--font-display);
   font-size: 0.82rem;
   letter-spacing: 0.04em;
-  box-shadow: var(--shadow-cta);
 }
 
 .step__body {
@@ -76,7 +64,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   background: var(--color-brand-navy);
-  box-shadow: 0 24px 60px rgba(8, 31, 92, 0.18);
 
   img {
     width: 100%;
@@ -95,7 +82,6 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: var(--color-surface-white);
-  box-shadow: 0 14px 32px rgba(8, 31, 92, 0.14);
 
   app-icon {
     flex-shrink: 0;

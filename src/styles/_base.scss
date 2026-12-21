@@ -8,6 +8,10 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
   -webkit-text-size-adjust: 100%;
+
+  &.ryc-is-loading {
+    overflow: hidden;
+  }
   
   /* Scrollbar con color azul oscuro de la marca (#081f5c) */
   &::-webkit-scrollbar {
@@ -25,11 +29,6 @@ html {
     border-radius: 8px;
     border: 2px solid var(--color-surface-offwhite);
     cursor: pointer;
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-
-    &:hover {
-      transform: scale(1.05);
-    }
   }
 
   &::-webkit-scrollbar-thumb:hover {
@@ -147,47 +146,3 @@ strong {
   }
 }
 
-/* Scroll indicator */
-.scroll-indicator {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #334eac, #081f5c);
-  box-shadow: 0 4px 12px rgba(8, 31, 92, 0.25);
-  cursor: pointer;
-  animation: pulse 2s infinite;
-  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
-
-  &:hover {
-    transform: scale(1.1);
-  }
-}
-
-.scroll-indicator__icon {
-  display: block;
-  width: 20px;
-  height: 20px;
-  color: var(--color-surface-white);
-}
-
-@keyframes pulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 4px 12px rgba(8, 31, 92, 0.25);
-  }
-  50% {
-    transform: scale(1.05);
-    box-shadow: 0 6px 16px rgba(8, 31, 92, 0.35);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: 0 4px 12px rgba(8, 31, 92, 0.25);
-  }
-}

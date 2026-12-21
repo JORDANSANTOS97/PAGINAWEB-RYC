@@ -21,17 +21,16 @@
     'Arial Black', sans-serif;
   --font-body: 'Inter Variable', 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-  /* Geometría y elevación */
+  /* Geometría */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-card: 0 8px 24px rgba(8, 31, 92, 0.06);
-  --shadow-cta: 0 6px 18px rgba(51, 78, 172, 0.24);
 
   /* Movimiento */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 180ms;
   --dur-base: 220ms;
+  --dur-enter: 640ms;
 
   /* Layout */
   --header-height: 76px;

@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { SeoService } from './core/services/seo.service';
-import { SnowEffect } from './core/services/snow-effect';
 import { Footer } from './layout/footer/footer';
 import { Header } from './layout/header/header';
 import { LoadingScreen } from './shared/ui/loading-screen/loading-screen';
@@ -32,7 +31,6 @@ export class App {
 
   constructor() {
     inject(SeoService).init();
-    inject(SnowEffect);
 
     afterNextRender(() => {
       if (typeof document === 'undefined') {

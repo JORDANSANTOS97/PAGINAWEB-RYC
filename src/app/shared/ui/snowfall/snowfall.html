@@ -1,0 +1,14 @@
+@for (flake of flakes(); track $index) {
+  <span
+    class="snowfall__flake"
+    [style.left.%]="flake.left"
+    [style.width.px]="flake.size"
+    [style.height.px]="flake.size"
+    [style.font-size.px]="flake.size"
+    [style.opacity]="flake.opacity"
+    [style.animation-duration.s]="flake.duration"
+    [style.animation-delay.s]="flake.delay"
+    [style.--snow-drift]="flake.drift + 'px'"
+    >❅</span
+  >
+}

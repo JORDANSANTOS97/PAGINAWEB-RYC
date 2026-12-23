@@ -39,6 +39,8 @@
 }
 
 .hero__inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   padding-block: clamp(3rem, 8vh, 5.25rem);
 }

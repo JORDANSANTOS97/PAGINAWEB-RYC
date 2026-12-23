@@ -1,0 +1,142 @@
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a class="site-footer__logo-link" routerLink="/" aria-label="R&C Redes y Comunicaciones — inicio">
+        <app-logo variant="white" class="site-footer__logo" />
+      </a>
+      <p class="site-footer__lead">
+        Operador de telecomunicaciones en Cúcuta y Norte de Santander. Internet por fibra óptica,
+        infraestructura de red, software a la medida y servicios TI para hogares y empresas.
+      </p>
+
+      <ul class="site-footer__social" aria-label="Redes sociales">
+        <li>
+          <a
+            class="site-footer__social-link"
+            [href]="site.social.facebook"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="R&C Redes y Comunicaciones en Facebook (abre en una pestaña nueva)"
+          >
+            <app-icon name="facebook" [size]="18" />
+          </a>
+        </li>
+        <li>
+          <a
+            class="site-footer__social-link"
+            [href]="site.social.tiktok"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="R&C Redes y Comunicaciones en TikTok (abre en una pestaña nueva)"
+          >
+            <app-icon name="tiktok" [size]="18" />
+          </a>
+        </li>
+      </ul>
+
+      <ul class="site-footer__contact">
+        <li>
+          <app-icon name="map-pin" [size]="18" />
+          <span>
+            {{ site.address.street }}<br />
+            {{ site.address.city }}, {{ site.address.region }}
+          </span>
+        </li>
+        <li>
+          <app-icon name="phone" [size]="18" />
+          <a [href]="'tel:' + site.phoneTel">{{ site.whatsappDisplay }}</a>
+        </li>
+        <li>
+          <app-icon name="mail" [size]="18" />
+          <a [href]="'mailto:' + site.email">{{ site.email }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <nav class="site-footer__col" aria-label="Enlaces rápidos">
+      <p class="site-footer__title">Enlaces rápidos</p>
+      <ul class="site-footer__list">
+        @for (item of quickLinks; track item.label) {
+          <li>
+            <a
+              class="site-footer__link"
+              [routerLink]="item.link"
+              [fragment]="item.fragment"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Servicios profesionales">
+      <p class="site-footer__title">Servicios</p>
+      <ul class="site-footer__list">
+        @for (service of services; track service.id) {
+          <li>
+            <a class="site-footer__link" routerLink="/servicios" fragment="servicio-{{ service.id }}">{{
+              service.title
+            }}</a>
+          </li>
+        }
+        <li>
+          <a
+            class="site-footer__link"
+            [href]="site.softwareUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Software a la medida
+            <app-icon name="external" [size]="13" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav class="site-footer__col" aria-label="Información legal">
+      <p class="site-footer__title">Información</p>
+      <ul class="site-footer__list">
+        @for (link of legalLinks; track link.path) {
+          <li>
+            <a class="site-footer__link" [routerLink]="link.path">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+      <a
+        class="btn btn--secondary btn--sm site-footer__saldo"
+        [href]="site.saldoUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Consultar Saldo
+      </a>
+    </nav>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <div class="site-footer__legal">
+        <p>© {{ year }} RYC SAS. Todos los derechos reservados.</p>
+        <p class="site-footer__credit">
+          Página rediseñada por
+          <a [href]="site.enlineateUrl" target="_blank" rel="noopener noreferrer">
+            Enlineate
+            <app-icon name="external" [size]="12" />
+          </a>
+        </p>
+      </div>
+      <div class="site-footer__bottom-meta">
+        <p class="site-footer__bottom-place">Cúcuta, Norte de Santander — Colombia</p>
+        <p
+          class="site-footer__status"
+          [class.site-footer__status--offline]="networkState() === 'offline'"
+          role="status"
+          aria-live="polite"
+        >
+          <app-signal-bars [state]="networkState()" />
+          <span>{{ networkLabel() }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

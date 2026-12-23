@@ -1,0 +1,78 @@
+<section id="nosotros" class="section nosotros">
+  <div class="container">
+    <div class="nosotros__intro">
+      <div class="nosotros__copy">
+        <app-section-heading
+          eyebrow="Nosotros"
+          title="Conectamos a Cúcuta y Norte de Santander con tecnología confiable."
+        />
+        <p class="nosotros__lead">
+          <strong>R&amp;C Redes y Comunicaciones (RYC SAS)</strong> es un operador de
+          telecomunicaciones con sede en Cúcuta. Llevamos fibra óptica, infraestructura de red,
+          software a la medida y servicios tecnológicos a hogares y empresas de la región.
+        </p>
+        <p class="nosotros__text">
+          Combinamos cobertura local, soporte técnico 24/7 y un portafolio de seis líneas de
+          servicio para acompañar a nuestros clientes en cada etapa de su conectividad.
+        </p>
+      </div>
+
+      <dl class="nosotros__metrics" aria-label="Cifras de R&C Redes y Comunicaciones">
+        @for (metric of metrics; track metric.label) {
+          <div class="metric">
+            <dt class="metric__label">{{ metric.label }}</dt>
+            <dd class="metric__value">{{ metric.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <div class="nosotros__pillars">
+      @for (pillar of pillars; track pillar.id) {
+        <article class="pillar">
+          <h3>{{ pillar.title }}</h3>
+          <p>{{ pillar.text }}</p>
+        </article>
+      }
+    </div>
+
+    <div class="entities">
+      <div class="entities__intro">
+        <span class="badge">
+          <app-icon name="shield" [size]="14" />
+          Entidades oficiales
+        </span>
+        <h3>Canales oficiales de denuncia</h3>
+        <p>
+          Si detectas contenido que vulnere los derechos de niñas, niños y adolescentes en la red,
+          denuncia ante estas entidades oficiales. Estos enlaces son canales de denuncia y no
+          representan alianzas comerciales.
+        </p>
+      </div>
+
+      <ul class="entities__list">
+        @for (entity of entities; track entity.name) {
+          <li>
+            <a
+              class="entity"
+              [href]="entity.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="entity.name + ' — sitio oficial (abre en una pestaña nueva)'"
+            >
+              <img
+                [src]="entity.logo"
+                [alt]="'Logo de ' + entity.name"
+                width="120"
+                height="40"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{{ entity.name }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

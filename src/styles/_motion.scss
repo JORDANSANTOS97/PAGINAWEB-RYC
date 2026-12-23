@@ -1,0 +1,166 @@
+/* Movimiento R&C — «sintonía de señal».
+   Entradas por enfoque (desenfoque mínimo que se disuelve) y ajuste suave de
+   tracking editorial. Sin rebotes, pulsos, desplazamientos ni escalas. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cada vista se asienta al cargar o navegar */
+  .site-main > :not(router-outlet) {
+    animation: signal-view-in 240ms ease-out backwards;
+  }
+
+  /* Portada y cabeceras internas: los textos se enfocan en cascada */
+  .hero__content > *,
+  .page-hero__inner > * {
+    animation: signal-focus var(--dur-enter) var(--ease-out) backwards;
+  }
+
+  .hero__content > :nth-child(2),
+  .page-hero__inner > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .hero__content > :nth-child(3),
+  .page-hero__inner > :nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .hero__content > :nth-child(4),
+  .page-hero__inner > :nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .hero__content > :nth-child(5),
+  .page-hero__inner > :nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  .hero__title,
+  .page-hero__inner h1 {
+    animation-name: signal-headline;
+  }
+
+  .hero__bg {
+    animation: signal-bg 1100ms var(--ease-out) backwards;
+  }
+
+  /* Aparición al hacer scroll: mejora progresiva con CSS scroll-driven.
+     Si el navegador no soporta animation-timeline, el contenido queda visible. */
+  @supports (animation-timeline: view()) {
+    .nosotros__intro,
+    .nosotros__pillars,
+    .entities,
+    .sano__head,
+    .sano__body,
+    .soluciones .section-heading,
+    .soluciones__grid,
+    .planes,
+    .proceso .section-heading,
+    .steps,
+    .proceso__visual,
+    .contacto__copy,
+    .contacto__card,
+    .servicios__head,
+    .servicios__grid,
+    .servicios__note,
+    .servicios__cta,
+    .cobertura__info,
+    .cobertura__map-card,
+    .how__copy,
+    .how__cards,
+    .start-panel,
+    .enlineate .section-heading,
+    .enlineate__cards,
+    .software-plans .section-heading,
+    .plans-grid,
+    .vps .section-heading,
+    .vps-flow,
+    .vps-grid,
+    .vps-notes,
+    .process .section-heading,
+    .process-steps,
+    .software-cta .section-heading,
+    .software-cta .btn,
+    .pqrs__form-card,
+    .pqrs__legal,
+    .pqrs__box,
+    .legal-section,
+    .legal-downloads,
+    .legal-help,
+    .velocidad__grid,
+    .site-footer__grid {
+      animation: signal-scroll linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+
+    .section-heading__title {
+      animation: signal-track linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 38%;
+    }
+  }
+}
+
+@keyframes signal-view-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes signal-focus {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes signal-headline {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    letter-spacing: 0.065em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: 0.03em;
+  }
+}
+
+@keyframes signal-bg {
+  from {
+    opacity: 0.45;
+    filter: saturate(0.65) brightness(0.82);
+  }
+  to {
+    opacity: 1;
+    filter: saturate(1) brightness(1);
+  }
+}
+
+@keyframes signal-scroll {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes signal-track {
+  from {
+    letter-spacing: 0.075em;
+  }
+  to {
+    letter-spacing: 0.05em;
+  }
+}

@@ -1,0 +1,181 @@
+:host {
+  display: block;
+}
+
+.nosotros__intro {
+  display: grid;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+.nosotros__lead {
+  margin-top: 1.5rem;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+
+  strong {
+    color: var(--color-brand-primary);
+    font-weight: 600;
+  }
+}
+
+.nosotros__text {
+  margin-top: 0.85rem;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.nosotros__metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  padding: 1.4rem 1.35rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-tint);
+}
+
+.metric__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-primary);
+}
+
+.metric__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.nosotros__pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.65rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-white);
+
+  h3 {
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+  }
+
+  p {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: var(--text-muted);
+  }
+}
+
+/* Franja de entidades oficiales ---------------------------------------- */
+.entities {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-offwhite);
+}
+
+.entities__intro {
+  .badge {
+    margin-bottom: 0.95rem;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  h3 {
+    margin-bottom: 0.55rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  }
+
+  p {
+    max-width: 52ch;
+    font-size: 0.92rem;
+    line-height: 1.68;
+    color: var(--text-muted);
+  }
+}
+
+.entities__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-content: center;
+}
+
+.entity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.9rem 0.75rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-white);
+  text-align: center;
+
+  img {
+    width: auto;
+    max-width: 100%;
+    height: 36px;
+    object-fit: contain;
+  }
+
+  span {
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+}
+
+@media (min-width: 720px) {
+  .nosotros__pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .entities__list {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .nosotros__intro {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 4rem;
+  }
+
+  .entities {
+    grid-template-columns: 0.9fr 1.35fr;
+    align-items: center;
+    gap: 2.5rem;
+  }
+}

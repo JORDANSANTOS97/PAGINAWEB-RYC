@@ -50,9 +50,13 @@ export class Snowfall {
     });
   }
 
-  /** Temporada navideña: diciembre completo (hasta el 1 de enero). */
+  /** Del 1 de diciembre a las 00:00 al 1 de enero a las 00:00 (hora local), cada año. */
   private isInFestivePeriod(): boolean {
-    return new Date().getMonth() === 11;
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 11, 1, 0, 0, 0, 0);
+    const end = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0, 0);
+
+    return now >= start && now < end;
   }
 
   private createFlake(): Snowflake {

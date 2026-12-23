@@ -142,6 +142,31 @@
   color: rgba(255, 255, 255, 0.66);
 }
 
+.site-footer__legal {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.site-footer__credit {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.52);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    color: rgba(208, 227, 255, 0.9);
+    font-weight: 500;
+    transition: color var(--dur-fast) var(--ease-out);
+
+    &:hover {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
 .site-footer__bottom-meta {
   display: flex;
   flex-wrap: wrap;

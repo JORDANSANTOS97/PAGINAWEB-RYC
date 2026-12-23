@@ -82,6 +82,7 @@ export const SITE = {
   geo: { latitude: 7.8939, longitude: -72.5078 },
   saldoUrl: 'https://clientes.portalinternet.app/saldo/redes-y-comunicaciones-ryc',
   softwareUrl: 'https://enlineate.com/cotizar-software',
+  enlineateUrl: 'https://enlineate.com',
   social: {
     facebook: 'https://www.facebook.com/share/1QPXF4XM6a/?mibextid=wwXIfr',
     tiktok: 'https://www.tiktok.com/@redes.y.comunicac2',
